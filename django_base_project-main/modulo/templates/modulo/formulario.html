@@ -1,0 +1,99 @@
+{% extends 'modulo/base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3 class="fw-bold mb-4">
+                <i class="fas fa-globe me-2"></i>{{ titulo }}
+            </h3>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.nombre.id_for_label }}" class="form-label fw-bold">Nombre</label>
+                        {{ form.nombre }}
+                        {% if form.nombre.errors %}
+                            <div class="text-danger small mt-1">{{ form.nombre.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.anio.id_for_label }}" class="form-label fw-bold">Año</label>
+                        {{ form.anio }}
+                        {% if form.anio.errors %}
+                            <div class="text-danger small mt-1">{{ form.anio.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.pais_sede.id_for_label }}" class="form-label fw-bold">País Sede</label>
+                        {{ form.pais_sede }}
+                        {% if form.pais_sede.errors %}
+                            <div class="text-danger small mt-1">{{ form.pais_sede.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.campeon.id_for_label }}" class="form-label fw-bold">País Campeón</label>
+                        {{ form.campeon }}
+                        {% if form.campeon.errors %}
+                            <div class="text-danger small mt-1">{{ form.campeon.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.num_equipos.id_for_label }}" class="form-label fw-bold">Número de Equipos</label>
+                        {{ form.num_equipos }}
+                        {% if form.num_equipos.errors %}
+                            <div class="text-danger small mt-1">{{ form.num_equipos.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.maximo_goleador.id_for_label }}" class="form-label fw-bold">Máximo Goleador</label>
+                        {{ form.maximo_goleador }}
+                        {% if form.maximo_goleador.errors %}
+                            <div class="text-danger small mt-1">{{ form.maximo_goleador.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.descripcion.id_for_label }}" class="form-label fw-bold">Descripción</label>
+                    {{ form.descripcion }}
+                    {% if form.descripcion.errors %}
+                        <div class="text-danger small mt-1">{{ form.descripcion.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.figuras_destacadas.id_for_label }}" class="form-label fw-bold">Figuras Destacadas</label>
+                    {{ form.figuras_destacadas }}
+                    {% if form.figuras_destacadas.errors %}
+                        <div class="text-danger small mt-1">{{ form.figuras_destacadas.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.imagen.id_for_label }}" class="form-label fw-bold">Imagen</label>
+                    {{ form.imagen }}
+                    {% if form.imagen.errors %}
+                        <div class="text-danger small mt-1">{{ form.imagen.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fas fa-save me-2"></i>Guardar
+                    </button>
+                    <a href="{% url 'copa_list' %}" class="btn btn-outline-secondary px-4">
+                        <i class="fas fa-times me-2"></i>Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

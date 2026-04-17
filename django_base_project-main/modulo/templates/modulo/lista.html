@@ -1,0 +1,75 @@
+{% extends 'modulo/base.html' %}
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2><i class="fas fa-trophy trophy-icon me-2"></i>Copas del Mundo FIFA</h2>
+        <p class="mb-0 opacity-75">{{ copas.count }} torneos registrados</p>
+    </div>
+    <a href="{% url 'copa_create' %}" class="btn btn-light fw-semibold">
+        <i class="fas fa-plus me-2"></i>Registrar Copa
+    </a>
+</div>
+
+<!-- Filtros -->
+<div class="card mb-4 p-3">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">Filtrar por Año</label>
+            <input type="number" name="anio" class="form-control" placeholder="Ej: 2014" value="{{ anio }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">Filtrar por Campeón</label>
+            <input type="text" name="campeon" class="form-control" placeholder="Ej: Brasil" value="{{ campeon }}">
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-fifa">
+                <i class="fas fa-search me-1"></i>Filtrar
+            </button>
+            <a href="{% url 'copa_list' %}" class="btn btn-outline-secondary">
+                <i class="fas fa-times me-1"></i>Limpiar
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- Tarjetas -->
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for copa in copas %}
+    <div class="col">
+        <div class="card h-100">
+            {% if copa.imagen %}
+            <img src="{{ copa.imagen.url }}" class="card-img-top" style="height:180px;object-fit:cover;border-radius:12px 12px 0 0;" alt="{{ copa.nombre }}">
+            {% else %}
+            <div class="d-flex align-items-center justify-content-center bg-light" style="height:180px;border-radius:12px 12px 0 0;">
+                <i class="fas fa-futbol fa-3x text-muted"></i>
+            </div>
+            {% endif %}
+            <div class="card-body">
+                <span class="badge-year mb-2 d-inline-block">{{ copa.anio }}</span>
+                <h5 class="card-title fw-bold">{{ copa.nombre }}</h5>
+                <p class="text-muted mb-1"><i class="fas fa-map-marker-alt me-1"></i>{{ copa.pais_sede }}</p>
+                <p class="text-muted mb-2"><i class="fas fa-trophy me-1 trophy-icon"></i>{{ copa.campeon }}</p>
+                <p class="card-text text-muted small">{{ copa.descripcion|truncatechars:80 }}</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex gap-2 pb-3">
+                <a href="{% url 'copa_detail' copa.pk %}" class="btn btn-sm btn-outline-success flex-fill">
+                    <i class="fas fa-eye me-1"></i>Ver
+                </a>
+                <a href="{% url 'copa_edit' copa.pk %}" class="btn btn-sm btn-outline-primary flex-fill">
+                    <i class="fas fa-edit me-1"></i>Editar
+                </a>
+                <a href="{% url 'copa_delete' copa.pk %}" class="btn btn-sm btn-outline-danger flex-fill">
+                    <i class="fas fa-trash me-1"></i>Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <i class="fas fa-futbol fa-3x text-muted mb-3"></i>
+        <p class="text-muted">No se encontraron copas del mundo.</p>
+        <a href="{% url 'copa_create' %}" class="btn btn-fifa">Registrar la primera</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

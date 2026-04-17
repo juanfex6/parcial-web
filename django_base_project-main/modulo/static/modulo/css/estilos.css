@@ -1,0 +1,76 @@
+body { background-color: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+        
+
+        /* Navbar verde oscuro FIFA */
+    .navbar {
+    background: #1a5c2e;
+    padding: 12px 24px;
+    }
+
+    /* Franja de césped decorativa debajo del navbar */
+    .navbar::after {
+    content: '';
+    display: block;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        #2d7a3a 0px, #2d7a3a 30px,
+        #1a5c2e 30px, #1a5c2e 60px
+    );
+    margin: 0 -24px -12px;
+    }
+
+    /* Header de página */
+    .page-header {
+    background: #1a5c2e;
+    color: white;
+    padding: 28px 30px;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    margin-bottom: 0;
+    }
+
+    /* Pastilla dorada del año */
+    .badge-year {
+    background: #c8a03a;
+    color: #412402;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    }
+
+    /* Fondo de imagen de tarjeta cuando no hay imagen */
+    .card-img-placeholder {
+    height: 130px;
+    background: #1a5c2e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px 12px 0 0;
+    }
+
+    /* Botones de acción en tarjetas */
+    .btn-ver {
+    background: #eaf3de;
+    border: 0.5px solid #639922;
+    color: #27500a;
+    }
+
+    .btn-fifa {
+    background: #1a5c2e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    }
+
+    .btn-fifa:hover {
+    background: #2d7a3a;
+    color: white;
+    }
+
+    /* Alerta de éxito */
+    .alert-success {
+    background: #eaf3de;
+    border: 0.5px solid #639922;
+    color: #27500a;
+}
